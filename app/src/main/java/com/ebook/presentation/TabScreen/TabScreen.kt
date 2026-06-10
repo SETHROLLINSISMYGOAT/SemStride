@@ -27,18 +27,16 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TabScreen(navHostController: NavHostController) {
-    val tabs=listOf(
+    val tabs = listOf(
         TabItem(title = "Category", icon = Icons.Default.Category),
         TabItem(title = "Books", icon = Icons.Default.Book),
-
     )
-    val pagerState= rememberPagerState(pageCount = { tabs.size })
-    val scope= rememberCoroutineScope()
-    Column(modifier= Modifier.fillMaxWidth()){
-        TabRow(selectedTabIndex = pagerState.currentPage,modifier=Modifier.fillMaxWidth()) {
+    val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val scope = rememberCoroutineScope()
+    Column(modifier = Modifier.fillMaxWidth()) {
+        TabRow(selectedTabIndex = pagerState.currentPage, modifier = Modifier.fillMaxWidth()) {
             tabs.forEachIndexed { index, tabItem ->
                 Tab(
-                   modifier = Modifier.fillMaxWidth(),
                     selected = pagerState.currentPage == index,
                     onClick = {
                         scope.launch {
@@ -46,26 +44,22 @@ fun TabScreen(navHostController: NavHostController) {
                         }
                     },
                     text = {
-                        Row(verticalAlignment= androidx.compose.ui.Alignment.CenterVertically) {
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                             Icon(imageVector = tabItem.icon, contentDescription = tabItem.title, modifier = Modifier.size(24.dp))
-                            Spacer(modifier=Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(text = tabItem.title)
                         }
                     }
                 )
-                HorizontalPager(state=pagerState) { page ->
-                    when(page){
-                        0->CategoryScreen(navHostController = navHostController)
-                        1->AllBooksScreen(navHostController = navHostController)
-                    }
-                }
             }
         }
-
+        HorizontalPager(state = pagerState) { page ->
+            when (page) {
+                0 -> CategoryScreen(navHostController = navHostController)
+                1 -> AllBooksScreen(navHostController = navHostController)
+            }
+        }
     }
-
-
-    // Implement your tab screen UI here
 }
 data class TabItem(
     val title: String,
